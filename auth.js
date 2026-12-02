@@ -127,6 +127,18 @@ const parseCodeFromInput = (input, expectedState) => {
   return code;
 };
 
+// A browser opened here can reach the loopback redirect only in a local desktop session:
+// over SSH, or on Linux without a display, login falls back to pasting the redirect URL.
+const canOpenBrowser = (env = process.env, platform = process.platform) => {
+  if (env.SSH_CONNECTION || env.SSH_TTY) {
+    return false;
+  }
+  if (platform === "darwin" || platform === "win32") {
+    return true;
+  }
+  return Boolean(env.DISPLAY || env.WAYLAND_DISPLAY);
+};
+
 const captureCodeViaLoopback = ({ port, redirectUri, state, onUrl }) =>
   new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
@@ -166,6 +178,7 @@ module.exports = {
   writeSession,
   hashPII,
   parseCodeFromInput,
+  canOpenBrowser,
   captureCodeViaLoopback,
   TOKEN_URL,
   AUTHORIZE_URL,
