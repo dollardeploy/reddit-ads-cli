@@ -488,10 +488,7 @@ const openBrowser = url => {
         ? "start"
         : "xdg-open";
   try {
-    const child = spawn(cmd, [url], { stdio: "ignore", detached: true });
-    // A missing opener (no xdg-open) fails asynchronously: the URL is printed, so ignore it
-    child.on("error", () => {});
-    child.unref();
+    spawn(cmd, [url], { stdio: "ignore", detached: true }).unref();
   } catch {
     /* user can copy the URL manually */
   }
@@ -520,11 +517,9 @@ const runAuth = async (command, flags) => {
   const state = crypto.randomBytes(8).toString("hex");
   const authorizeUrl = auth.buildAuthorizeUrl({ clientId, redirectUri, scope, state });
   let code;
-  if (flags.manual || !auth.canOpenBrowser()) {
+  if (flags.manual) {
     process.stdout.write(
-      `Open this URL in a browser on any machine and authorize:\n${authorizeUrl}\n\n` +
-        `The browser then goes to ${redirectUri}/?state=...&code=..., which may fail to load.\n` +
-        "Copy that URL from the address bar and paste it here.\n"
+      `Open this URL, authorize, then paste the redirect URL here:\n${authorizeUrl}\n`
     );
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     const answer = await new Promise(resolve =>

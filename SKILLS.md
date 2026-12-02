@@ -32,7 +32,7 @@ Tokens are stored at `${XDG_CONFIG_HOME:-$HOME/.config}/reddit-ads-cli/session.j
 
 | Task                  | Command                                                                                  |
 | --------------------- | ---------------------------------------------------------------------------------------- |
-| Log in / status / out | `reddit-ads-cli auth login [--manual]` (paste flow, default over SSH) · `auth status` · `auth logout` |
+| Log in / status / out | `reddit-ads-cli auth login [--manual]` · `auth status` · `auth logout`                   |
 | Businesses / profiles | `businesses list` · `profiles list`                                                      |
 | Accounts              | `accounts list` · `accounts show <id>` · `accounts use <id>`                             |
 | Campaigns             | `campaigns list\|show\|create\|edit\|pause\|resume [<id>] [flags]`                       |
