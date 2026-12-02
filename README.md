@@ -24,6 +24,11 @@ Then authenticate once (opens a browser, stores tokens locally):
 reddit-ads-cli auth login
 ```
 
+Over SSH, or on Linux without a display, `login` does not open a browser: it
+prints the authorize URL to open on any machine, then asks you to paste back the
+`http://localhost:8080/?state=...&code=...` URL the browser lands on (the page
+itself may fail to load). `--manual` forces this flow anywhere.
+
 `login` requests scopes `adsread adsedit adsconversions` with
 `duration=permanent`, so Reddit issues a refresh token. The session (access +
 refresh token, expiry, default account) is stored at
@@ -42,7 +47,7 @@ reddit-ads-cli <group> <command> [options]
 | Task                 | Command                                                                      |
 | -------------------- | ---------------------------------------------------------------------------- |
 | Log in (loopback)    | `reddit-ads-cli auth login`                                                  |
-| Log in (paste code)  | `reddit-ads-cli auth login --manual`                                         |
+| Log in (paste code)  | `reddit-ads-cli auth login --manual` (default over SSH / no display)         |
 | Custom redirect/port | `reddit-ads-cli auth login --redirect-uri http://localhost:9000 --port 9000` |
 | Session status       | `reddit-ads-cli auth status`                                                 |
 | Log out              | `reddit-ads-cli auth logout`                                                 |
